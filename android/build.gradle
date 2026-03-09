@@ -1,0 +1,24 @@
+group 'app.eter.secure_buffer'
+version '1.0'
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 33
+    externalNativeBuild {
+        cmake {
+            path "CMakeLists.txt"
+            version "3.18.1+"
+        }
+    }
+}
